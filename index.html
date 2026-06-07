@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shimona Jain — Content Writer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg:    #F7F4EE;
+  --ink:   #1A1916;
+  --terra: #B85C38;
+  --muted: #9A9287;
+  --line:  rgba(26,25,22,0.1);
+  --alt:   #F0EBE2;
+  --dark:  #1A1916;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: 'Instrument Sans', sans-serif; overflow-x: hidden; cursor: none; }
+
+#dot  { position:fixed; width:6px; height:6px; border-radius:50%; background:var(--terra); pointer-events:none; z-index:9999; transform:translate(-50%,-50%); }
+#ring { position:fixed; width:24px; height:24px; border-radius:50%; border:1px solid var(--terra); pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:left .1s,top .1s; opacity:.4; }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 200;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 64px; height: 54px;
+}
+.nav-name { font-family:'Cormorant',serif; font-style:italic; font-size:19px; color:var(--ink); }
+.nav-links { display:flex; gap:32px; list-style:none; }
+.nav-links a { font-size:10px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color .2s; }
+.nav-links a:hover { color:var(--terra); }
+
+/* ══════════════════════════
+   PAGE 1 — COVER
+══════════════════════════ */
+#pg1 {
+  min-height: calc(100vh - 54px);
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 80px 64px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.pg1-label {
+  font-size: 10px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--terra); margin-bottom: 28px;
+  opacity: 0; animation: up .5s .1s forwards;
+}
+.pg1-name {
+  font-family: 'Cormorant', serif;
+  font-size: clamp(72px, 10vw, 148px);
+  font-weight: 300; line-height: .9;
+  letter-spacing: -.01em; color: var(--ink);
+  opacity: 0; animation: up .8s .2s forwards;
+}
+.pg1-name em { font-style: italic; color: var(--terra); }
+.pg1-rule {
+  width: 52px; height: 2px; background: var(--terra);
+  margin: 40px 0;
+  opacity: 0; animation: up .4s .45s forwards;
+}
+.pg1-desc {
+  font-family: 'Cormorant', serif; font-style: italic;
+  font-size: clamp(20px, 2.2vw, 28px); font-weight: 300;
+  line-height: 1.6; color: var(--muted);
+  max-width: 560px;
+  opacity: 0; animation: up .7s .55s forwards;
+}
+.pg1-exp {
+  display: flex; gap: 64px; margin-top: 64px;
+  opacity: 0; animation: up .6s .75s forwards;
+}
+.pg1-stat-n {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 42px; font-weight: 400; color: var(--ink); line-height: 1;
+}
+.pg1-stat-l {
+  font-size: 10px; font-weight: 500; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--muted); margin-top: 5px;
+}
+.pg1-avail {
+  position: absolute; bottom: 40px; left: 64px;
+  display: flex; align-items: center; gap: 9px;
+  opacity: 0; animation: up .5s .9s forwards;
+}
+.pg1-dot { width: 7px; height: 7px; border-radius: 50%; background: #7ab87a; animation: blink 2.5s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+.pg1-avail span { font-size: 11px; color: var(--muted); }
+
+/* ══════════════════════════
+   PAGE 2 — EXPERTISE + WORK EXAMPLES
+══════════════════════════ */
+#pg2 { padding: 96px 64px; border-bottom: 1px solid var(--line); }
+
+.pg-label {
+  font-size: 10px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--terra); margin-bottom: 52px; display: block;
+}
+.pg2-h {
+  font-family: 'Cormorant', serif;
+  font-size: clamp(40px, 4.5vw, 64px);
+  font-weight: 300; line-height: 1; margin-bottom: 64px;
+}
+.pg2-h em { font-style: italic; color: var(--terra); }
+
+/* expertise + examples grid */
+.exp-list { display: flex; flex-direction: column; gap: 0; }
+.exp-row {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 0;
+  border-top: 1px solid var(--line);
+  transition: background .2s;
+}
+.exp-row:last-child { border-bottom: 1px solid var(--line); }
+.exp-row:hover { background: var(--alt); }
+.exp-left {
+  padding: 28px 32px 28px 0;
+  border-right: 1px solid var(--line);
+  display: flex; align-items: flex-start; gap: 14px;
+}
+.exp-num {
+  font-family: 'Cormorant', serif; font-size: 13px;
+  color: var(--terra); margin-top: 2px; flex-shrink: 0; width: 20px;
+}
+.exp-name {
+  font-size: 14px; font-weight: 600; letter-spacing: .02em;
+  color: var(--ink); line-height: 1.4;
+}
+.exp-right {
+  padding: 28px 0 28px 32px;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+.ex-chip {
+  font-family: 'Cormorant', serif; font-style: italic;
+  font-size: 15px; color: #4A4640;
+  padding: 5px 15px; border: 1px solid rgba(26,25,22,0.22);
+  transition: border-color .2s, color .2s; cursor: none;
+  text-decoration: none; display: inline-block;
+}
+.ex-chip:hover { border-color: var(--terra); color: var(--ink); }
+
+/* description text for non-example rows */
+.ex-desc {
+  font-family: 'Cormorant', serif; font-style: italic;
+  font-size: 17px; line-height: 1.75; color: #4A4640;
+  max-width: 680px;
+}
+
+/* mini phone for notifications row */
+.notif-mini-phone {
+  background: #111115;
+  border-radius: 28px;
+  padding: 14px 10px 16px;
+  width: 260px;
+  flex-shrink: 0;
+  box-shadow: 0 20px 60px rgba(0,0,0,.35), 0 0 0 4px #1c1c22;
+}
+.nmp-notch { width: 52px; height: 14px; background: #0a0a0e; border-radius: 0 0 9px 9px; margin: 0 auto 12px; }
+.nmp-card {
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.07);
+  border-radius: 12px; padding: 10px 12px; margin-bottom: 7px;
+  display: flex; gap: 9px; align-items: flex-start;
+  opacity: 0; transform: translateY(10px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+.nmp-card.pop { opacity: 1; transform: translateY(0); }
+.nmp-icon { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg,#f5c842,#e09020); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+.nmp-body {}
+.nmp-title { font-size: 11px; font-weight: 600; color: #fff; margin-bottom: 3px; line-height: 1.3; }
+.nmp-text { font-size: 10px; color: rgba(255,255,255,.55); line-height: 1.5; }
+.notif-mini-note {
+  font-family: 'Cormorant', serif; font-style: italic;
+  font-size: 15px; line-height: 1.7; color: var(--muted);
+  max-width: 300px;
+}
+.ex-chip:hover { border-color: var(--terra); color: var(--ink); }
+
+/* ══════════════════════════
+   PAGE 3 — WORK I'VE WRITTEN
+══════════════════════════ */
+#pg3 { padding: 96px 64px; border-bottom: 1px solid var(--line); background: var(--alt); }
+
+.work-intro { margin-bottom: 52px; }
+.work-intro h2 { font-family:'Cormorant',serif; font-size:clamp(40px,4.5vw,60px); font-weight:300; line-height:1; }
+.work-intro h2 em { font-style:italic; color:var(--terra); }
+.work-intro p { font-family:'Cormorant',serif; font-style:italic; font-size:17px; color:var(--muted); margin-top:10px; }
+
+.work-table { width: 100%; border-collapse: collapse; }
+.work-table thead tr { border-bottom: 2px solid var(--ink); }
+.work-table th {
+  font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--muted); padding: 0 0 14px; text-align: left;
+}
+.work-table th:last-child { text-align: right; }
+.work-table tbody tr {
+  border-bottom: 1px solid var(--line);
+  transition: background .2s; cursor: none;
+}
+.work-table tbody tr:hover { background: rgba(184,92,56,0.04); }
+.work-table td { padding: 18px 0; vertical-align: top; }
+.wt-cat {
+  font-size: 9px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--terra); white-space: nowrap; padding-right: 28px; width: 180px;
+}
+.wt-title {
+  font-family: 'Cormorant', serif; font-style: italic;
+  font-size: 17px; color: var(--ink); line-height: 1.35;
+}
+.wt-arr { text-align: right; color: var(--terra); opacity: 0; transition: opacity .2s; font-size: 14px; }
+.work-table tbody tr:hover .wt-arr { opacity: 1; }
+
+/* ══════════════════════════
+   PAGE 4 — WORK I'VE EDITED / QC'd
+══════════════════════════ */
+#pg4 { padding: 96px 64px; border-bottom: 1px solid var(--line); }
+
+.qc-intro { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; margin-bottom: 60px; align-items: start; }
+.qc-h { font-family:'Cormorant',serif; font-size:clamp(40px,4.5vw,60px); font-weight:300; line-height:1; }
+.qc-h em { font-style:italic; color:var(--terra); }
+.qc-desc { font-family:'Cormorant',serif; font-style:italic; font-size:18px; line-height:1.8; color:var(--muted); padding-top:6px; }
+
+.qc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line); }
+.qcard { background: var(--bg); padding: 40px 44px; transition: background .2s; cursor: none; }
+.qcard:hover { background: var(--alt); }
+.qbadge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 8px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--bg); background: var(--terra); padding: 4px 11px; margin-bottom: 18px;
+}
+.qbadge::before { content: '✓ '; }
+.qcard h3 { font-family:'Cormorant',serif; font-size:24px; font-weight:500; margin-bottom:6px; }
+.qplat { font-size:9px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--terra); margin-bottom:12px; }
+.qcard p { font-family:'Cormorant',serif; font-style:italic; font-size:16px; line-height:1.75; color:var(--muted); margin-bottom:18px; }
+.qa { font-size:9px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:2px; transition:color .2s, border-color .2s; }
+.qa::after { content:' ↗'; }
+.qa:hover { color:var(--terra); border-color:var(--terra); }
+
+/* ══════════════════════════
+   PAGE 5 — TESTIMONIALS
+══════════════════════════ */
+#pg5 { padding: 96px 64px; border-bottom: 1px solid var(--line); background: var(--dark); }
+
+.test-h { font-family:'Cormorant',serif; font-size:clamp(40px,4.5vw,60px); font-weight:300; line-height:1; color:var(--bg); margin-bottom:60px; }
+.test-h em { font-style:italic; color:#d4845a; }
+
+.tcards { display: grid; grid-template-columns: repeat(3,1fr); gap: 40px; }
+.tc { border-top: 1px solid rgba(247,244,238,.1); padding-top: 28px; transition: border-color .3s; }
+.tc:hover { border-color: #B85C38; }
+.tc-qm { font-family:'Cormorant',serif; font-size:52px; font-weight:300; font-style:italic; line-height:.8; color:#B85C38; opacity:.5; margin-bottom:14px; display:block; }
+.tc-body { font-family:'Cormorant',serif; font-style:italic; font-size:18px; line-height:1.8; color:rgba(247,244,238,.65); margin-bottom:22px; }
+.tc-name { font-size:10px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#d4845a; }
+.tc-role { font-size:10px; color:rgba(247,244,238,.3); margin-top:3px; }
+.test-note { margin-top:44px; font-size:10px; color:rgba(247,244,238,.2); font-style:italic; text-align:center; }
+
+/* ══════════════════════════
+   PAGE 6 — FIND ME / LINKS
+══════════════════════════ */
+#pg6 { padding: 96px 64px; }
+
+.links-h { font-family:'Cormorant',serif; font-size:clamp(40px,4.5vw,60px); font-weight:300; line-height:1; margin-bottom:64px; }
+.links-h em { font-style:italic; color:var(--terra); }
+
+.links-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 2px; background: var(--line); margin-bottom: 64px; }
+.link-card {
+  background: var(--bg); padding: 44px 48px;
+  text-decoration: none; color: var(--ink);
+  display: flex; flex-direction: column; gap: 0;
+  transition: background .22s;
+  cursor: none;
+}
+.link-card:hover { background: var(--alt); }
+.link-card:hover .lc-arr { opacity: 1; transform: translate(0,0); }
+.lc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+.lc-platform {
+  font-size: 9px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--terra);
+}
+.lc-arr { font-size: 18px; color: var(--terra); opacity: .3; transform: translate(-3px,3px); transition: opacity .2s, transform .2s; }
+.lc-name { font-family:'Cormorant',serif; font-size:28px; font-weight:400; line-height:1.1; margin-bottom:10px; }
+.lc-url { font-size:12px; color:var(--muted); font-style:italic; }
+
+.links-email {
+  border-top: 1px solid var(--line); padding-top: 40px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.le-lbl { font-size:10px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+.le-val { font-family:'Cormorant',serif; font-size:26px; color:var(--ink); }
+.le-val a { color:inherit; text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:2px; transition:color .2s, border-color .2s; }
+.le-val a:hover { color:var(--terra); border-color:var(--terra); }
+.le-note { font-family:'Cormorant',serif; font-style:italic; font-size:18px; color:var(--muted); max-width:320px; text-align:right; line-height:1.6; }
+
+/* ── TICKER ── */
+.ticker { overflow:hidden; padding:9px 0; border-bottom:1px solid var(--line); background:var(--ink); }
+.ticker-t { display:flex; width:max-content; animation:tick 38s linear infinite; }
+.ticker-t span { font-size:9px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:rgba(247,244,238,.4); padding:0 28px; }
+.ticker-t .dot { color:var(--terra); padding:0; }
+@keyframes tick { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── FOOTER ── */
+footer { background:var(--bg); border-top:1px solid var(--line); padding:20px 64px; display:flex; justify-content:space-between; align-items:center; }
+.f-l { font-family:'Cormorant',serif; font-style:italic; font-size:16px; color:var(--muted); }
+.f-r { font-size:9px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); opacity:.5; }
+
+/* ── REVEAL ── */
+.r  { opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+.rd { opacity:0; transform:translateY(18px); transition:opacity .7s .12s ease, transform .7s .12s ease; }
+.r.on, .rd.on { opacity:1; transform:translateY(0); }
+@keyframes up { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav { padding:0 24px; }
+  #pg1,#pg2,#pg3,#pg4,#pg5,#pg6 { padding:64px 28px; }
+  .exp-row { grid-template-columns:1fr; }
+  .exp-left { border-right:none; border-bottom:1px solid var(--line); padding:20px 0 16px; }
+  .exp-right { padding:16px 0 20px; }
+  .qc-intro { grid-template-columns:1fr; gap:24px; }
+  .qc-grid { grid-template-columns:1fr; }
+  .tcards { grid-template-columns:1fr; gap:28px; }
+  .links-grid { grid-template-columns:1fr; }
+  .links-email { flex-direction:column; align-items:flex-start; gap:20px; }
+  .le-note { text-align:left; }
+  .pg1-exp { gap:36px; }
+  footer { padding:18px 28px; flex-direction:column; gap:5px; text-align:center; }
+}
+@media(max-width:600px){
+  .nav-links { display:none; }
+  nav { padding:0 20px; }
+  .work-table .wt-cat { display:none; }
+}
+</style>
+</head>
+<body>
+<div id="dot"></div><div id="ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-name">Shimona Jain</div>
+  <ul class="nav-links">
+    <li><a href="#pg2">Expertise</a></li>
+    <li><a href="#pg4">Edited</a></li>
+    <li><a href="#pg6">Find Me</a></li>
+  </ul>
+</nav>
+
+<!-- ══ PAGE 1 — COVER ══ -->
+<section id="pg1">
+  <p class="pg1-label">Content Writer · Storyteller · Copywriter</p>
+  <h1 class="pg1-name">Shimona<br><em>Jain.</em></h1>
+  <div class="pg1-rule"></div>
+  <p class="pg1-desc">I turn ideas into words that rank, resonate, and convert — across travel, astrology, lifestyle, and beyond.</p>
+  <div class="pg1-exp">
+    <div>
+      <div class="pg1-stat-n">3+</div>
+      <div class="pg1-stat-l">Years of Experience</div>
+    </div>
+    <div>
+      <div class="pg1-stat-n">12</div>
+      <div class="pg1-stat-l">Content Formats</div>
+    </div>
+    <div>
+      <div class="pg1-stat-n">2</div>
+      <div class="pg1-stat-l">Major Platforms</div>
+    </div>
+  </div>
+  <div class="pg1-avail">
+    <div class="pg1-dot"></div>
+    <span>Available for projects</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-t">
+    <span>SEO Writing</span><span class="dot">·</span><span>Blogging</span><span class="dot">·</span><span>Copywriting</span><span class="dot">·</span><span>Travel Itineraries</span><span class="dot">·</span><span>Notifications</span><span class="dot">·</span><span>Scripts</span><span class="dot">·</span><span>Content Editing</span><span class="dot">·</span><span>Caption Writing</span><span class="dot">·</span><span>Medium Stories</span><span class="dot">·</span><span>Quora Writing</span><span class="dot">·</span>
+    <span>SEO Writing</span><span class="dot">·</span><span>Blogging</span><span class="dot">·</span><span>Copywriting</span><span class="dot">·</span><span>Travel Itineraries</span><span class="dot">·</span><span>Notifications</span><span class="dot">·</span><span>Scripts</span><span class="dot">·</span><span class="dot">·</span><span>Content Editing</span><span class="dot">·</span><span>Caption Writing</span><span class="dot">·</span><span>Medium Stories</span><span class="dot">·</span><span>Quora Writing</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- ══ PAGE 2 — EXPERTISE + EXAMPLES ══ -->
+<section id="pg2">
+  <span class="pg-label r">Expertise & Examples</span>
+  <h2 class="pg2-h r">What I <em>write</em></h2>
+
+  <div class="exp-list r">
+
+    <!-- 01 SEO Writing -->
+    <div class="exp-row">
+      <div class="exp-left">
+        <span class="exp-num">01</span>
+        <span class="exp-name">SEO Writing</span>
+      </div>
+      <div class="exp-right">
+        <a class="ex-chip" href="https://astrotalk.com/astrology-blog/4-most-auspicious-nakshatras-for-birth-of-a-child/" target="_blank">4 Most Auspicious Nakshatras For Birth Of A Child ↗</a>
+        <a class="ex-chip" href="https://astrotalk.com/astrology-blog/all-about-exalted-and-debilitated-planets-in-astrology/" target="_blank">Exalted & Debilitated Planets in Astrology ↗</a>
+        <a class="ex-chip" href="https://www.thrillophilia.com/cities/ladakh/tours/from-chennai" target="_blank">Ladakh Tours from Chennai — Thrillophilia ↗</a>
+        <a class="ex-chip" href="https://www.thrillophilia.com/states/kerala/tours/from-visakhapatnam" target="_blank">Kerala Tours from Visakhapatnam — Thrillophilia ↗</a>
+      </div>
+    </div>
+
+    <!-- 02 Blogging -->
+    <div class="exp-row">
+      <div class="exp-left">
+        <span class="exp-num">02</span>
+        <span class="exp-name">Blogging & Long-form</span>
+      </div>
+      <div class="exp-right">
+        <a class="ex-chip" href="https://astrotalk.com/astrology-blog/rahu-in-12th-house-meaning-impact-and-remedies/" target="_blank">Rahu in 12th House — Meaning, Impact & Remedies ↗</a>
+        <a class="ex-chip" href="https://astrotalk.com/astrology-blog/the-astrotalk-show-ep-02-the-prediction-behind-the-success-of-astrotalk/" target="_blank">The Astrotalk Show Ep. 02 — The Prediction Behind the Success ↗</a>
+      </div>
+    </div>
+
+    <!-- 03 Website Content -->
+    <div class="exp-row">
+      <div class="exp-left">
+        <span class="exp-num">03</span>
+        <span class="exp-name">Website Content & Layout</span>
+      </div>
+      <div class="exp-right">
+        <a class="ex-chip" href="https://astrotalk.com/mantras" target="_blank">Mantras — Astrotalk ↗</a>
+        <a class="ex-chip" href="https://astrotalk.com/vastu-shastra" target="_blank">Vastu Shastra — Astrotalk ↗</a>
+        <a class="ex-chip" href="https://astrotalk.com/tarot" target="_blank">Tarot — Astrotalk ↗</a>
+      </div>
+    </div>
+
+    <!-- 04 Copywriting — type description -->
+    <div class="exp-row">
+      <div class="exp-left">
+        <span class="exp-num">04</span>
+        <span class="exp-name">Copywriting</span>
+      </div>
+      <div class="exp-right">
+        <span class="ex-desc">I write ad copies for display and video formats, crafting short, punchy lines that convert — for both brand awareness and performance campaigns. I've written social media ad copies, promotional mailers, and landing page copy focused on driving clicks and action.</span>
+      </div>
+    </div>
+
+    <!-- 05 Script Writing — type description -->
+    <div class="exp-row">
+      <div class="exp-left">
+        <span class="exp-num">05</span>
+        <span class="exp-name">Script Writing</span>
+      </div>
+      <div class="exp-right">
+        <span class="ex-desc">I write video scripts for short-form and long-form content — including brand explainers, astrology video scripts, YouTube scripts, and Instagram Reels. My scripts balance conversational tone with a clear narrative arc that keeps viewers watching.</span>
+      </div>
+    </div>
+
+    <!-- 06 Push Notifications — phone mockup with real copies -->
+    <div class="exp-row" style="align-items:stretch;">
+      <div class="exp-left" style="align-items:flex-start;">
+        <span class="exp-num">06</span>
+        <span class="exp-name">Push Notifications</span>
+      </div>
+      <div class="exp-right" style="align-items:center; padding:24px 0 24px 32px; gap:20px; flex-wrap:nowrap;">
+        <!-- mini phone mockup -->
+        <div class="notif-mini-phone">
+          <div class="nmp-notch"></div>
+          <div class="nmp-card" id="nmp1">
+            <div class="nmp-icon">🔮</div>
+            <div class="nmp-body">
+              <div class="nmp-title">🌸 Astrologers chahte hein ki..</div>
+              <div class="nmp-text">sabhi log July 3 ko hone vale Venus transit 🌬️ ke liye tayar hojayein aur advance mein prediction leke khudko surakshit karein 👈</div>
+            </div>
+          </div>
+          <div class="nmp-card" id="nmp2">
+            <div class="nmp-icon">⭐</div>
+            <div class="nmp-body">
+              <div class="nmp-title">Aisa Career Banao.. 👩‍💼😊</div>
+              <div class="nmp-text">Ki chaar log poochein, "Bhai, tu karta kya hai?" 😮 ⭐ For best guidance about your career, Talk to Astrologer Now! 🔮 👈</div>
+            </div>
+          </div>
+        </div>
+        <div class="notif-mini-note">Real copies I wrote for Astrotalk — conversational Hinglish designed to drive opens at scale.</div>
+      </div>
+    </div>
+
+    <!-- 07 Travel Itineraries -->
+    <div class="exp-row">
+      <div class="exp-left">
+        <span class="exp-num">07</span>
+        <span class="exp-name">Travel Itineraries</span>
+      </div>
+      <div class="exp-right">
+        <a class="ex-chip" href="https://www.thrillophilia.com/tours/kashmir-honeymoon-tour-package" target="_blank">Kashmir Honeymoon Tour Package ↗</a>
+        <a class="ex-chip" href="https://www.thrillophilia.com/tours/dubai-highlights---pocket-friendly-tour-package" target="_blank">Dubai Highlights — Pocket-Friendly Tour ↗</a>
+        <a class="ex-chip" href="https://www.thrillophilia.com/tours/usa-route-66-highlights-road-trip" target="_blank">USA Route 66 Highlights Road Trip ↗</a>
+        <a class="ex-chip" href="https://www.thrillophilia.com/tours/fort-special-udaipur-kumbhalgarh-chittorgarh-tour" target="_blank">Fort Special — Udaipur, Kumbhalgarh & Chittorgarh ↗</a>
+      </div>
+    </div>
+
+    <!-- 08 Quora -->
+    <div class="exp-row">
+      <div class="exp-left">
+        <span class="exp-num">08</span>
+        <span class="exp-name">Quora / Reddit-style Writing</span>
+      </div>
+      <div class="exp-right">
+        <a class="ex-chip" href="http://quora.com/Can-somebody-tell-me-the-lords-of-all-houses-in-accordance-with-astrology-ie-From-1-to-12th-house-and-its-respective-lord/answer/Astrotalk-5" target="_blank">Lords of All Houses in Astrology (1st–12th) ↗</a>
+        <a class="ex-chip" href="https://www.quora.com/What-happens-when-there-is-a-conjunction-of-Moon-and-Mars/answer/Astrotalk-5" target="_blank">What Happens in a Moon & Mars Conjunction? ↗</a>
+      </div>
+    </div>
+
+    <!-- 09 Testimonial Stories — type description -->
+    <div class="exp-row">
+      <div class="exp-left">
+        <span class="exp-num">09</span>
+        <span class="exp-name">Testimonial Stories</span>
+      </div>
+      <div class="exp-right">
+        <span class="ex-desc">I craft real user experiences into compelling narratives — turning raw feedback into emotionally resonant stories that build brand trust. This includes customer journey write-ups, before-and-after transformation stories, and humanised testimonial formats for websites and social media.</span>
+      </div>
+    </div>
+
+    <!-- 10 Medium Stories -->
+    <div class="exp-row">
+      <div class="exp-left">
+        <span class="exp-num">10</span>
+        <span class="exp-name">Medium Stories</span>
+      </div>
+      <div class="exp-right">
+        <a class="ex-chip" href="https://medium.com/@unhearrd_writer/the-echo-of-room-12-511897ce9c5e" target="_blank">The Echo of Room 12 ↗</a>
+        <a class="ex-chip" href="https://medium.com/@unhearrd_writer/the-shadow-watcher-331d49821ce3" target="_blank">The Shadow Watcher ↗</a>
+      </div>
+    </div>
+
+    <!-- 11 Content Editing & Proofreading -->
+    <div class="exp-row">
+      <div class="exp-left">
+        <span class="exp-num">11</span>
+        <span class="exp-name">Content Editing & Proofreading</span>
+      </div>
+      <div class="exp-right">
+        <a class="ex-chip" href="https://astrotalk.com/numerology-introduction" target="_blank">Numerology Introduction — Astrotalk ↗</a>
+        <a class="ex-chip" href="https://astrotalk.com/kaal-sarp-dosh-12-types" target="_blank">Kaal Sarp Dosh: 12 Types — Astrotalk ↗</a>
+        <a class="ex-chip" href="https://www.thrillophilia.com/countries/maldives/tours" target="_blank">Maldives Tour Packages — Thrillophilia ↗</a>
+        <a class="ex-chip" href="https://www.thrillophilia.com/countries/japan/tours" target="_blank">Japan Tour Packages — Thrillophilia ↗</a>
+      </div>
+    </div>
+
+    <!-- 12 Caption Writing — type description -->
+    <div class="exp-row">
+      <div class="exp-left">
+        <span class="exp-num">12</span>
+        <span class="exp-name">Caption Writing</span>
+      </div>
+      <div class="exp-right">
+        <span class="ex-desc">I write captions for Instagram posts, Reels, and carousels — blending personality with purpose. My captions are tailored to brand tone: whether witty and conversational for lifestyle pages, or informative and engaging for astrology, travel, and product-based accounts.</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ PAGE 4 — WORK I'VE EDITED ══ -->
+<section id="pg4">
+  <span class="pg-label r">Edited & Approved by Me</span>
+  <div class="qc-intro r">
+    <h2 class="qc-h">Work I've<br>reviewed &<br><em>approved.</em></h2>
+    <p class="qc-desc">Beyond writing, I've quality-checked and greenlit production content across Astrotalk and Thrillophilia — reviewing structure, accuracy, tone, and completeness before each page went live.</p>
+  </div>
+  <div class="qc-grid rd">
+    <div class="qcard">
+      <span class="qbadge">QC Approved</span>
+      <h3>Numerology Introduction</h3>
+      <p class="qplat">Astrotalk.com · Astrology & Spirituality</p>
+      <p>I reviewed this complete guide — history, types (Pythagorean, Chaldean, Kabbalah) and numbers 1–9 — for depth, accuracy, and SEO.</p>
+      <a class="qa" href="https://astrotalk.com/numerology-introduction" target="_blank">View Live Page</a>
+    </div>
+    <div class="qcard">
+      <span class="qbadge">QC Approved</span>
+      <h3>Mantras</h3>
+      <p class="qplat">Astrotalk.com · Astrology & Spirituality</p>
+      <p>I reviewed spiritual accuracy, tone, and on-page structure for one of the platform's highest-traffic content hubs.</p>
+      <a class="qa" href="https://astrotalk.com/mantras" target="_blank">View Live Page</a>
+    </div>
+    <div class="qcard">
+      <span class="qbadge">QC Approved</span>
+      <h3>Japan Tour Packages</h3>
+      <p class="qplat">Thrillophilia.com · Travel</p>
+      <p>I reviewed 60+ packages for accuracy, pricing, destination descriptions, and inclusions before they went live.</p>
+      <a class="qa" href="https://www.thrillophilia.com/countries/japan/tours" target="_blank">View Live Page</a>
+    </div>
+    <div class="qcard">
+      <span class="qbadge">QC Approved</span>
+      <h3>Maldives Tour Packages</h3>
+      <p class="qplat">Thrillophilia.com · Travel</p>
+      <p>I reviewed resort descriptions, honeymoon itineraries, and activity content for accuracy and reader appeal.</p>
+      <a class="qa" href="https://www.thrillophilia.com/countries/maldives/tours" target="_blank">View Live Page</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAGE 6 — FIND ME ══ -->
+<section id="pg6">
+  <span class="pg-label r">Find Me</span>
+  <h2 class="links-h r">Where to<br>find my <em>work</em></h2>
+
+  <div class="links-grid rd">
+    <a class="link-card" href="https://medium.com/@unhearrd_writer" target="_blank">
+      <div class="lc-top"><span class="lc-platform">Medium</span><span class="lc-arr">↗</span></div>
+      <div class="lc-name">Stories & Essays</div>
+      <div class="lc-url">medium.com/@unhearrd_writer</div>
+    </a>
+    <a class="link-card" href="https://www.linkedin.com/in/shimona-jain-4138b222a/" target="_blank">
+      <div class="lc-top"><span class="lc-platform">LinkedIn</span><span class="lc-arr">↗</span></div>
+      <div class="lc-name">Professional Profile</div>
+      <div class="lc-url">linkedin.com/in/shimona-jain</div>
+    </a>
+    <a class="link-card" href="https://www.instagram.com/merre_vichaar/" target="_blank">
+      <div class="lc-top"><span class="lc-platform">Instagram</span><span class="lc-arr">↗</span></div>
+      <div class="lc-name">Writings & Musings</div>
+      <div class="lc-url">@merre_vichaar</div>
+    </a>
+    <a class="link-card" href="mailto:shimonnaajaiin2402@gmail.com">
+      <div class="lc-top"><span class="lc-platform">Email</span><span class="lc-arr">↗</span></div>
+      <div class="lc-name">Let's Work Together</div>
+      <div class="lc-url">shimonnaajaiin2402@gmail.com</div>
+    </a>
+  </div>
+
+  <div class="links-email r">
+    <div>
+      <p class="le-lbl">Reach me directly</p>
+      <p class="le-val"><a href="mailto:shimonnaajaiin2402@gmail.com">shimonnaajaiin2402@gmail.com</a></p>
+    </div>
+    <p class="le-note">Got a project, brief, or just want to say hello — my inbox is always open.</p>
+  </div>
+</section>
+
+<footer>
+  <span class="f-l">Shimona Jain</span>
+  <span class="f-r">Content Writer · Copywriter · 2026</span>
+</footer>
+
+<script>
+const dot=document.getElementById('dot'),ring=document.getElementById('ring');
+document.addEventListener('mousemove',e=>{
+  dot.style.left=e.clientX+'px'; dot.style.top=e.clientY+'px';
+  ring.style.left=e.clientX+'px'; ring.style.top=e.clientY+'px';
+});
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){setTimeout(()=>e.target.classList.add('on'),i*55);obs.unobserve(e.target);}
+  });
+},{threshold:0.06});
+document.querySelectorAll('.r,.rd').forEach(el=>obs.observe(el));
+
+// mini phone cards
+const mpObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      setTimeout(()=>document.getElementById('nmp1').classList.add('pop'),300);
+      setTimeout(()=>document.getElementById('nmp2').classList.add('pop'),900);
+      mpObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.4});
+const mp=document.querySelector('.notif-mini-phone');
+if(mp) mpObs.observe(mp);
+</script>
+</body>
+</html>
